@@ -251,20 +251,18 @@ The Sendspin player is HiFiBerry's `sendspind`. Which protocol it speaks is an
 option, because the right answer depends on your Music Assistant version:
 
 ```nix
-hifiberry.players.sendspin.protocol = "legacy";  # the default
+hifiberry.players.sendspin.protocol = "v1";  # the default
 ```
 
-- **`legacy`** builds the pre-1.0 sendspin-cpp that HiFiBerry pins, and works
-  with every released Music Assistant. Those servers handle it as a legacy
-  client: playback works, but the stream is torn down on pause and can
-  collapse shortly after resuming, and volume changes may not reach the
-  speaker.
 - **`v1`** builds sendspin-cpp 0.9, which speaks Sendspin 1.0 — encrypted
-  connections, a persistent identity and pairing, and the timing fields that
-  fix the behaviour above. It needs a server on aiosendspin 10 or newer, which
-  means **Music Assistant 2.11 or later**. Against an older server the Noise
-  handshake fails and the player never connects at all, so leave it on
-  `legacy` until your server is new enough.
+  connections, a persistent identity and pairing, and correct timing across
+  pause and resume. It needs a server on aiosendspin 10 or newer, which means
+  **Music Assistant 2.11 or later**. Against an older server the Noise
+  handshake fails and the player never connects at all.
+- **`legacy`** builds the pre-1.0 sendspin-cpp that HiFiBerry pins, for Music
+  Assistant 2.10 and earlier. Those servers handle it as a legacy client:
+  playback works, but the stream is torn down on pause and can collapse
+  shortly after resuming, and volume changes may not reach the speaker.
 
 With `v1`, the speaker appears in Music Assistant as a new, unpaired player the
 first time it is found. Approve it there, or pair it:
